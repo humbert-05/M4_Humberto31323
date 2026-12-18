@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mytb:
+    image: thingsboard/tb-postgres:3.6.4
+    container_name: mytb
+    restart: always
+    ports:
+      - "9090:9090"
+      - "1883:1883"
+      - "7070:7070"
+    environment:
+      TB_QUEUE_TYPE: in-memory
+      INSTALL_TB: "false"
+      # Importante: apontar para o localhost interno do container
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://localhost:5432/thingsboard"
+      JAVA_OPTS: "-Xms512M -Xmx2G -XX:+ExitOnOutOfMemoryError"
+    volumes:
+      - ./tb-data:/data
+      - ./tb-logs:/var/log/thingsboard
+    networks:
+      - tb-net
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered-projeto
+    restart: always
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red-data:/data
+    depends_on:
+      - mytb
+    networks:
+      - tb-net
+
+networks:
+  tb-net:
+    driver: bridge
