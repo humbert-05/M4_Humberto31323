@@ -1,0 +1,10 @@
+*.aux 
+*.log 
+*.bcf 
+*.glo 
+*.ist 
+*.out 
+*.run.xml 
+*.synctex.gz 
+*.acn 
+*.tex 
